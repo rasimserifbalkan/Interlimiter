@@ -1,0 +1,5 @@
+# Calisma bagimliliklari (talimat S4.1 varsayilan yigin).
+# Lisans imzasi icin ek bagimlilik YOK: ortak istemci saf Python Ed25519.
+PySide6>=6.7,<7
+pydivert>=3.1,<4
+psutil>=7,<8

@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & test caches
+.venv/
+venv/
+.pytest_cache/
+
+# Build & distribution artifacts
+build/
+build_nuitka/
+dist/
+*.exe
+*.msix
+
+# Keys / certificates
+*.pem
+*.pfx
+
+# Internal project docs, notes, and non-public directories
+.claude/
+.mcp.json
+CLAUDE.md
+ssh.md
+fastspring.md
+lisansvekoruma.md
+proje-baslama-talimatlari.md
+uyum-raporu.md
+bigcsv-plan.md
+plan.md
+*.txt
+!requirements.txt
+!requirements-dev.txt
+deney/
+satis/
+tasks/
+site-bilgileri/
+ekran_goruntuleri/
+fikirler/
+lisansserver/
+website/
+paket/

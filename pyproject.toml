@@ -1,0 +1,13 @@
+# Surum BURADA DEGIL: tek kaynak interlimiter/__init__.py icindeki SURUM
+# (talimat S3.1, S5.9). Arac surumu paketten okur.
+[project]
+name = "interlimiter"
+description = "Windows icin uygulama bazli internet hizi sinirlama ve engelleme"
+requires-python = ">=3.12"
+dynamic = ["version"]
+
+[tool.setuptools.dynamic]
+version = {attr = "interlimiter.SURUM"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
