@@ -229,9 +229,27 @@ def _gui_duman_testi(exe: str) -> None:
             raise SystemExit(
                 f"DURDU: GUI acilir acilmaz kapandi (cikis kodu {surec.returncode}). "
                 "cokme.log'a bakin.")
-        # Zorlamasiz kapatma: /F YOK -> WM_CLOSE
-        subprocess.run(["taskkill", "/PID", str(surec.pid)],
-                       capture_output=True, timeout=30)
+        # Zorlamasiz kapatma: WM_CLOSE
+        import ctypes, ctypes.wintypes
+        _u32 = ctypes.windll.user32
+        _qwins = []
+        @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.wintypes.HWND, ctypes.wintypes.LPARAM)
+        def _cb(hwnd, _):
+            _p = ctypes.wintypes.DWORD()
+            _u32.GetWindowThreadProcessId(hwnd, ctypes.byref(_p))
+            if _p.value == surec.pid:
+                _cls = ctypes.create_unicode_buffer(256)
+                _u32.GetClassNameW(hwnd, _cls, 256)
+                if "QWindow" in _cls.value:
+                    _qwins.append(hwnd)
+            return True
+        _u32.EnumWindows(_cb, 0)
+        if _qwins:
+            for _h in _qwins:
+                _u32.PostMessageW(_h, 0x0010, 0, 0)
+        else:
+            subprocess.run(["taskkill", "/PID", str(surec.pid)],
+                           capture_output=True, timeout=30)
         time.sleep(GUI_KAPANIS_SN)
         cikti = surec.poll()
         if cikti is not None and cikti != 0:
