@@ -53,6 +53,10 @@ Interlimiter uses [WinDivert 2.2](https://reqrypt.org/windivert.html) (a signed 
 - **Blocking** uses Windows Firewall rules prefixed with `Interlimiter -`.
 - **Speed Limiting** uses a token-bucket pacer that delays packets rather than dropping them, allowing TCP congestion control to adapt smoothly. When no speed limits are active, the driver operates in passive sniff mode.
 
+## Code Signing
+
+Free code signing provided by [SignPath.io](https://signpath.io/), a certificate signing service for open source developers (via [SignPath Foundation](https://signpath.org/)).
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Rasim Serif Balkan / Gelkansoft.
